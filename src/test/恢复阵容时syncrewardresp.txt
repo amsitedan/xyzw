@@ -1,0 +1,259 @@
+{
+    "role": {
+        "power": 2030840242,
+        "heroes": {
+            "120": {
+                "power": 1601817226,
+                "attack": 355471923,
+                "defense": 163435510,
+                "hp": 5343496912,
+                "speed": 14496,
+                "artifactId": 11135,
+                "pearlId": 4,
+                "attachmentUid": 1018,
+                "trumpId": 360,
+                "transTrumpId": 480,
+                "attribute": {
+                    "51": 1.4140000136196613,
+                    "52": 1.2239999961853028,
+                    "53": 0.16800000622868538,
+                    "54": 0.2840000042319298,
+                    "56": 0.9045000359416008,
+                    "57": 0.666000017374754,
+                    "59": 0.006000000089406967,
+                    "61": 0.800000011920929,
+                    "63": 0.24599999472498893,
+                    "66": 0.372000005543232,
+                    "68": 0.004000000059604645,
+                    "69": 0.00800000011920929,
+                    "226": 0.20000000298023224,
+                    "229": 0.029999999329447746,
+                    "301": 0.25
+                },
+                "equipment": {
+                    "1": {
+                        "level": 4000,
+                        "attack": 45492,
+                        "quenchTimes": 2229,
+                        "quenches": {
+                            "1": {
+                                "colorId": 1,
+                                "attrId": 20,
+                                "attrNum": 2,
+                                "isLocked": false
+                            },
+                            "2": {
+                                "colorId": 5,
+                                "attrId": 9,
+                                "attrNum": 51,
+                                "isLocked": true
+                            },
+                            "3": {
+                                "colorId": 6,
+                                "attrId": 6,
+                                "attrNum": 85,
+                                "isLocked": true
+                            },
+                            "4": {
+                                "colorId": 1,
+                                "attrId": 12,
+                                "attrNum": 3,
+                                "isLocked": false
+                            }
+                        },
+                        "quenchAttackExt": 10251,
+                        "quenchLogId": "175239194-1570514"
+                    },
+                    "2": {
+                        "level": 4000,
+                        "hp": 198972,
+                        "quenchTimes": 1922,
+                        "quenches": {
+                            "1": {
+                                "colorId": 1,
+                                "attrId": 19,
+                                "attrNum": 1,
+                                "isLocked": false
+                            },
+                            "2": {
+                                "colorId": 4,
+                                "attrId": 4,
+                                "attrNum": 28,
+                                "isLocked": false
+                            },
+                            "3": {
+                                "colorId": 6,
+                                "attrId": 6,
+                                "attrNum": 93,
+                                "isLocked": true
+                            },
+                            "4": {
+                                "colorId": 5,
+                                "attrId": 8,
+                                "attrNum": 74,
+                                "isLocked": true
+                            }
+                        },
+                        "quenchHpExt": 35958,
+                        "quenchLogId": "175239194-253182"
+                    },
+                    "3": {
+                        "level": 4000,
+                        "defense": 50679,
+                        "quenchTimes": 2312,
+                        "quenches": {
+                            "1": {
+                                "colorId": 2,
+                                "attrId": 7,
+                                "attrNum": 9,
+                                "isLocked": false
+                            },
+                            "2": {
+                                "colorId": 6,
+                                "attrId": 9,
+                                "attrNum": 88,
+                                "isLocked": true
+                            },
+                            "3": {
+                                "colorId": 1,
+                                "attrId": 15,
+                                "attrNum": 3,
+                                "isLocked": false
+                            },
+                            "4": {
+                                "colorId": 5,
+                                "attrId": 8,
+                                "attrNum": 68,
+                                "isLocked": false
+                            }
+                        },
+                        "quenchDefenseExt": 11800,
+                        "quenchLogId": "175239194-254235"
+                    },
+                    "4": {
+                        "level": 4000,
+                        "hp": 183666,
+                        "quenchTimes": 1732,
+                        "quenches": {
+                            "1": {
+                                "colorId": 6,
+                                "attrId": 17,
+                                "attrNum": 93,
+                                "isLocked": true
+                            },
+                            "2": {
+                                "colorId": 1,
+                                "attrId": 4,
+                                "attrNum": 3,
+                                "isLocked": false
+                            },
+                            "3": {
+                                "colorId": 6,
+                                "attrId": 9,
+                                "attrNum": 86,
+                                "isLocked": true
+                            },
+                            "4": {
+                                "colorId": 6,
+                                "attrId": 6,
+                                "attrNum": 86,
+                                "isLocked": true
+                            }
+                        },
+                        "quenchHpExt": 32220,
+                        "quenchLogId": "175239194-252687"
+                    }
+                },
+                "battleTeamSlot": 1,
+                "appendSkill": [
+                    {
+                        "skillId": 1033008,
+                        "level": 1,
+                        "active": true,
+                        "affiliated": 11135
+                    },
+                    {
+                        "skillId": 111350,
+                        "level": 1,
+                        "active": true,
+                        "affiliated": 11135
+                    }
+                ]
+            },
+            "210": {
+                "power": 429023016,
+                "attack": 85943287,
+                "defense": 16517147,
+                "hp": 1573936702,
+                "speed": 13723,
+                "artifactId": -1,
+                "pearlId": 0,
+                "attachmentUid": 1027,
+                "trumpId": 0,
+                "transTrumpId": 0,
+                "attribute": {
+                    "51": 0.15000000596046448,
+                    "52": 0.30000001192092896,
+                    "53": null,
+                    "54": null,
+                    "56": null,
+                    "57": 0.20000000298023224,
+                    "59": 0.25,
+                    "61": 0.4000000059604645,
+                    "63": 0.23999999463558197,
+                    "66": null,
+                    "68": null,
+                    "69": null,
+                    "301": null
+                },
+                "equipment": {
+                    "1": {
+                        "level": 1,
+                        "attack": 9,
+                        "quenchTimes": 0,
+                        "quenches": null,
+                        "quenchAttackExt": 0,
+                        "quenchLogId": ""
+                    },
+                    "2": {
+                        "level": 1,
+                        "hp": 37,
+                        "quenchTimes": 0,
+                        "quenches": null,
+                        "quenchHpExt": 0,
+                        "quenchLogId": ""
+                    },
+                    "3": {
+                        "level": 1,
+                        "defense": 10,
+                        "quenchTimes": 0,
+                        "quenches": null,
+                        "quenchDefenseExt": 0,
+                        "quenchLogId": ""
+                    },
+                    "4": {
+                        "level": 1,
+                        "hp": 35,
+                        "quenchTimes": 0,
+                        "quenches": null,
+                        "quenchHpExt": 0,
+                        "quenchLogId": ""
+                    }
+                },
+                "battleTeamSlot": 0,
+                "appendSkill": []
+            }
+        },
+        "battleTeam": {
+            "0": {
+                "heroId": 210
+            },
+            "1": {
+                "heroId": 120
+            }
+        },
+        "statistics": {
+            "task:complete:22": 2030840242
+        }
+    }
+}

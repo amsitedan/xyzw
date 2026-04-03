@@ -1,0 +1,2849 @@
+{
+    "presetTeamInfo": {
+        "roleId": 175239194,
+        "useTeamId": 3,
+        "presetTeamInfo": {
+            "1": {
+                "teamName": "",
+                "teamInfo": {
+                    "0": {
+                        "heroId": 120,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1776358495,
+                        "artifactId": 13015,
+                        "pearlId": 0,
+                        "attachmentUid": 1018,
+                        "battleTeamSlot": 0,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "1": {
+                        "heroId": 106,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1860572333,
+                        "artifactId": 11085,
+                        "pearlId": 2,
+                        "attachmentUid": 1043,
+                        "battleTeamSlot": 1,
+                        "skinId": 10601,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 10601,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "2": {
+                        "heroId": 212,
+                        "level": 5000,
+                        "order": 18,
+                        "star": 22,
+                        "color": 2,
+                        "power": 721953154,
+                        "artifactId": 12035,
+                        "pearlId": 0,
+                        "attachmentUid": 1021,
+                        "battleTeamSlot": 2,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 1
+                        },
+                        "curTrump": 0
+                    },
+                    "3": {
+                        "heroId": 104,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 2149645150,
+                        "artifactId": 11135,
+                        "pearlId": 4,
+                        "attachmentUid": 1057,
+                        "battleTeamSlot": 3,
+                        "skinId": 1014,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 1014,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "4": {
+                        "heroId": 107,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 2433751258,
+                        "artifactId": 11035,
+                        "pearlId": 1,
+                        "attachmentUid": 1037,
+                        "battleTeamSlot": 4,
+                        "skinId": 10707,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 10707,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    }
+                },
+                "bagHeroInfo": {
+                    "101": {
+                        "heroId": 101,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316065011,
+                        "artifactId": 12105,
+                        "pearlId": 5,
+                        "attachmentUid": 1038,
+                        "battleTeamSlot": -1,
+                        "skinId": 10103,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 10103,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "103": {
+                        "heroId": 103,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316024648,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1058,
+                        "battleTeamSlot": -1,
+                        "skinId": 10304,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 10304,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "105": {
+                        "heroId": 105,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316064273,
+                        "artifactId": 12065,
+                        "pearlId": 6,
+                        "attachmentUid": 1068,
+                        "battleTeamSlot": -1,
+                        "skinId": 1013,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 1013,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "108": {
+                        "heroId": 108,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315947345,
+                        "artifactId": 11012,
+                        "pearlId": 0,
+                        "attachmentUid": 1016,
+                        "battleTeamSlot": -1,
+                        "skinId": 1010,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 1010,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "109": {
+                        "heroId": 109,
+                        "level": 250,
+                        "order": 2,
+                        "star": 30,
+                        "color": 3,
+                        "power": 319342699,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1027,
+                        "battleTeamSlot": -1,
+                        "skinId": 2002,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 2002,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "110": {
+                        "heroId": 110,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316290841,
+                        "artifactId": 11155,
+                        "pearlId": 0,
+                        "attachmentUid": 1015,
+                        "battleTeamSlot": -1,
+                        "skinId": 1011,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 1011,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "111": {
+                        "heroId": 111,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315545896,
+                        "artifactId": 13015,
+                        "pearlId": 0,
+                        "attachmentUid": 1032,
+                        "battleTeamSlot": -1,
+                        "skinId": 11104,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11104,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "112": {
+                        "heroId": 112,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315990490,
+                        "artifactId": 14125,
+                        "pearlId": 0,
+                        "attachmentUid": 1034,
+                        "battleTeamSlot": -1,
+                        "skinId": 11201,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11201,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "113": {
+                        "heroId": 113,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315556020,
+                        "artifactId": 12135,
+                        "pearlId": 0,
+                        "attachmentUid": 1008,
+                        "battleTeamSlot": -1,
+                        "skinId": 11302,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11302,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "114": {
+                        "heroId": 114,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315898627,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1030,
+                        "battleTeamSlot": -1,
+                        "skinId": 11406,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11406,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "116": {
+                        "heroId": 116,
+                        "level": 700,
+                        "order": 5,
+                        "star": 30,
+                        "color": 3,
+                        "power": 331709361,
+                        "artifactId": 13025,
+                        "pearlId": 0,
+                        "attachmentUid": 1040,
+                        "battleTeamSlot": -1,
+                        "skinId": 11601,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11601,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "117": {
+                        "heroId": 117,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1213822322,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1005,
+                        "battleTeamSlot": -1,
+                        "skinId": 11703,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 11703,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "201": {
+                        "heroId": 201,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314973403,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1052,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "204": {
+                        "heroId": 204,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314792469,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1020,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "205": {
+                        "heroId": 205,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 22,
+                        "color": 2,
+                        "power": 413591768,
+                        "artifactId": 14115,
+                        "pearlId": 0,
+                        "attachmentUid": 1019,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "206": {
+                        "heroId": 206,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 315040980,
+                        "artifactId": 13045,
+                        "pearlId": 0,
+                        "attachmentUid": 1024,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "207": {
+                        "heroId": 207,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 319895697,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1026,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 4000,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "209": {
+                        "heroId": 209,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 315002360,
+                        "artifactId": 12115,
+                        "pearlId": 0,
+                        "attachmentUid": 1039,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "210": {
+                        "heroId": 210,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314954610,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1050,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "214": {
+                        "heroId": 214,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314794455,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1033,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "219": {
+                        "heroId": 219,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314954198,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1028,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "220": {
+                        "heroId": 220,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 315017108,
+                        "artifactId": 13055,
+                        "pearlId": 0,
+                        "attachmentUid": 1022,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "225": {
+                        "heroId": 225,
+                        "level": 1,
+                        "order": 0,
+                        "star": 21,
+                        "color": 2,
+                        "power": 314896717,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1023,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "226": {
+                        "heroId": 226,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314970059,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1041,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "304": {
+                        "heroId": 304,
+                        "level": 1,
+                        "order": 0,
+                        "star": 1,
+                        "color": 1,
+                        "power": 314532209,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1046,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "312": {
+                        "heroId": 312,
+                        "level": 350,
+                        "order": 3,
+                        "star": 30,
+                        "color": 1,
+                        "power": 317943400,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1053,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "313": {
+                        "heroId": 313,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314956022,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1036,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    }
+                },
+                "heroSkin": {
+                    "101": 10103,
+                    "102": 2004,
+                    "103": 10304,
+                    "104": 1014,
+                    "105": 1013,
+                    "106": 10601,
+                    "107": 10707,
+                    "108": 1010,
+                    "109": 2002,
+                    "110": 1011,
+                    "111": 11104,
+                    "112": 11201,
+                    "113": 11302,
+                    "114": 11406,
+                    "115": 11502,
+                    "116": 11601,
+                    "117": 11703,
+                    "118": 11806,
+                    "119": 0,
+                    "120": 0,
+                    "121": 0,
+                    "201": 0,
+                    "202": 0,
+                    "203": 0,
+                    "204": 0,
+                    "205": 0,
+                    "206": 0,
+                    "207": 0,
+                    "208": 0,
+                    "209": 0,
+                    "210": 0,
+                    "211": 0,
+                    "212": 0,
+                    "213": 0,
+                    "214": 0,
+                    "215": 0,
+                    "216": 0,
+                    "217": 0,
+                    "218": 0,
+                    "219": 0,
+                    "220": 0,
+                    "221": 0,
+                    "222": 0,
+                    "223": 0,
+                    "224": 0,
+                    "225": 0,
+                    "226": 0,
+                    "227": 0,
+                    "228": 0,
+                    "301": 0,
+                    "302": 0,
+                    "303": 0,
+                    "304": 0,
+                    "305": 0,
+                    "306": 0,
+                    "307": 0,
+                    "308": 0,
+                    "309": 0,
+                    "310": 0,
+                    "311": 0,
+                    "312": 0,
+                    "313": 0,
+                    "314": 0
+                },
+                "weapon": {
+                    "weaponId": 8,
+                    "attachmentUid": 1001,
+                    "level": 150,
+                    "passiveSkill": null,
+                    "createTime": 0
+                }
+            },
+            "2": {
+                "teamName": "",
+                "teamInfo": {
+                    "0": {
+                        "heroId": 107,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 2073467705,
+                        "artifactId": 12105,
+                        "pearlId": 5,
+                        "attachmentUid": 1021,
+                        "battleTeamSlot": 0,
+                        "skinId": 10708,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 10708,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 1
+                        },
+                        "curTrump": 0
+                    },
+                    "1": {
+                        "heroId": 105,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1620255373,
+                        "artifactId": 12065,
+                        "pearlId": 6,
+                        "attachmentUid": 1005,
+                        "battleTeamSlot": 1,
+                        "skinId": 2005,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 2005,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "2": {
+                        "heroId": 116,
+                        "level": 700,
+                        "order": 5,
+                        "star": 30,
+                        "color": 3,
+                        "power": 98815888,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1053,
+                        "battleTeamSlot": 2,
+                        "skinId": 11605,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11605,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "4": {
+                        "heroId": 106,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1601582155,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1043,
+                        "battleTeamSlot": 4,
+                        "skinId": 10601,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 10601,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    }
+                },
+                "bagHeroInfo": {
+                    "102": {
+                        "heroId": 102,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 56962501,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1040,
+                        "battleTeamSlot": -1,
+                        "skinId": 2004,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 2004,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "103": {
+                        "heroId": 103,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 57110274,
+                        "artifactId": 11035,
+                        "pearlId": 1,
+                        "attachmentUid": 1010,
+                        "battleTeamSlot": -1,
+                        "skinId": 10304,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 10304,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "108": {
+                        "heroId": 108,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 56957167,
+                        "artifactId": 11012,
+                        "pearlId": 0,
+                        "attachmentUid": 1039,
+                        "battleTeamSlot": -1,
+                        "skinId": 1010,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 1010,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "110": {
+                        "heroId": 110,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 57084162,
+                        "artifactId": 12035,
+                        "pearlId": 0,
+                        "attachmentUid": 1028,
+                        "battleTeamSlot": -1,
+                        "skinId": 1011,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 1011,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "111": {
+                        "heroId": 111,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 56555718,
+                        "artifactId": 13015,
+                        "pearlId": 0,
+                        "attachmentUid": 1024,
+                        "battleTeamSlot": -1,
+                        "skinId": 2006,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 2006,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "112": {
+                        "heroId": 112,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 57000312,
+                        "artifactId": 14125,
+                        "pearlId": 0,
+                        "attachmentUid": 1034,
+                        "battleTeamSlot": -1,
+                        "skinId": 11201,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11201,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "113": {
+                        "heroId": 113,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 56486295,
+                        "artifactId": 13025,
+                        "pearlId": 0,
+                        "attachmentUid": 1014,
+                        "battleTeamSlot": -1,
+                        "skinId": 11302,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11302,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "115": {
+                        "heroId": 115,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 56414000,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1041,
+                        "battleTeamSlot": -1,
+                        "skinId": 2007,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 2007,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "118": {
+                        "heroId": 118,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1593004102,
+                        "artifactId": 11135,
+                        "pearlId": 4,
+                        "attachmentUid": 1057,
+                        "battleTeamSlot": -1,
+                        "skinId": 11806,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 11806,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "119": {
+                        "heroId": 119,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 56913059,
+                        "artifactId": 12115,
+                        "pearlId": 0,
+                        "attachmentUid": 1050,
+                        "battleTeamSlot": -1,
+                        "skinId": 11903,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11903,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "120": {
+                        "heroId": 120,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1200003323,
+                        "artifactId": 11085,
+                        "pearlId": 2,
+                        "attachmentUid": 1018,
+                        "battleTeamSlot": -1,
+                        "skinId": 12003,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 12003,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "201": {
+                        "heroId": 201,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 55983225,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1052,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "202": {
+                        "heroId": 202,
+                        "level": 700,
+                        "order": 5,
+                        "star": 22,
+                        "color": 2,
+                        "power": 61010907,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1045,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "204": {
+                        "heroId": 204,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 55802290,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1020,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "205": {
+                        "heroId": 205,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 56028844,
+                        "artifactId": 14115,
+                        "pearlId": 0,
+                        "attachmentUid": 1038,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "206": {
+                        "heroId": 206,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 56050802,
+                        "artifactId": 13045,
+                        "pearlId": 0,
+                        "attachmentUid": 1032,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "207": {
+                        "heroId": 207,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 60905519,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1026,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 4000,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "209": {
+                        "heroId": 209,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 55989639,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1016,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "210": {
+                        "heroId": 210,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 83889464,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1037,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "213": {
+                        "heroId": 213,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 55967993,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1030,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "214": {
+                        "heroId": 214,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 55804277,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1033,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "220": {
+                        "heroId": 220,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 22,
+                        "color": 2,
+                        "power": 131056928,
+                        "artifactId": 13055,
+                        "pearlId": 0,
+                        "attachmentUid": 1019,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 51,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "225": {
+                        "heroId": 225,
+                        "level": 1,
+                        "order": 0,
+                        "star": 21,
+                        "color": 2,
+                        "power": 55906539,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1023,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "304": {
+                        "heroId": 304,
+                        "level": 1,
+                        "order": 0,
+                        "star": 1,
+                        "color": 1,
+                        "power": 55542031,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1046,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "310": {
+                        "heroId": 310,
+                        "level": 1,
+                        "order": 0,
+                        "star": 1,
+                        "color": 1,
+                        "power": 55549877,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1058,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "313": {
+                        "heroId": 313,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 55965844,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1036,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    }
+                },
+                "heroSkin": {
+                    "101": 10103,
+                    "102": 2004,
+                    "103": 10304,
+                    "104": 1014,
+                    "105": 2005,
+                    "106": 10601,
+                    "107": 10708,
+                    "108": 1010,
+                    "109": 2002,
+                    "110": 1011,
+                    "111": 2006,
+                    "112": 11201,
+                    "113": 11302,
+                    "114": 11406,
+                    "115": 2007,
+                    "116": 11605,
+                    "117": 0,
+                    "118": 11806,
+                    "119": 11903,
+                    "120": 12003,
+                    "121": 0,
+                    "201": 0,
+                    "202": 0,
+                    "203": 0,
+                    "204": 0,
+                    "205": 0,
+                    "206": 0,
+                    "207": 0,
+                    "208": 0,
+                    "209": 0,
+                    "210": 0,
+                    "211": 0,
+                    "212": 0,
+                    "213": 0,
+                    "214": 0,
+                    "215": 0,
+                    "216": 0,
+                    "217": 0,
+                    "218": 0,
+                    "219": 0,
+                    "220": 0,
+                    "221": 0,
+                    "222": 0,
+                    "223": 0,
+                    "224": 0,
+                    "225": 0,
+                    "226": 0,
+                    "227": 0,
+                    "228": 0,
+                    "301": 0,
+                    "302": 0,
+                    "303": 0,
+                    "304": 0,
+                    "305": 0,
+                    "306": 0,
+                    "307": 0,
+                    "308": 0,
+                    "309": 0,
+                    "310": 0,
+                    "311": 0,
+                    "312": 0,
+                    "313": 0,
+                    "314": 0
+                },
+                "weapon": {
+                    "weaponId": 8,
+                    "attachmentUid": 1066,
+                    "level": 1,
+                    "passiveSkill": null,
+                    "createTime": 0
+                }
+            },
+            "3": {
+                "teamName": "",
+                "teamInfo": {
+                    "0": {
+                        "heroId": 210,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 22,
+                        "color": 2,
+                        "power": 429023016,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1027,
+                        "battleTeamSlot": 0,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "1": {
+                        "heroId": 120,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1601817226,
+                        "artifactId": 11135,
+                        "pearlId": 4,
+                        "attachmentUid": 1018,
+                        "battleTeamSlot": 1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    }
+                },
+                "bagHeroInfo": {
+                    "101": {
+                        "heroId": 101,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316065011,
+                        "artifactId": 12105,
+                        "pearlId": 5,
+                        "attachmentUid": 1038,
+                        "battleTeamSlot": -1,
+                        "skinId": 10103,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 10103,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "103": {
+                        "heroId": 103,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315479036,
+                        "artifactId": 11035,
+                        "pearlId": 1,
+                        "attachmentUid": 1058,
+                        "battleTeamSlot": -1,
+                        "skinId": 10304,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 10304,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "104": {
+                        "heroId": 104,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 2268077129,
+                        "artifactId": 12035,
+                        "pearlId": 0,
+                        "attachmentUid": 1021,
+                        "battleTeamSlot": -1,
+                        "skinId": 1014,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 1014,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 1
+                        },
+                        "curTrump": 0
+                    },
+                    "105": {
+                        "heroId": 105,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316064273,
+                        "artifactId": 12065,
+                        "pearlId": 6,
+                        "attachmentUid": 1014,
+                        "battleTeamSlot": -1,
+                        "skinId": 1013,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 1013,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "106": {
+                        "heroId": 106,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 2062628738,
+                        "artifactId": 11075,
+                        "pearlId": 3,
+                        "attachmentUid": 1057,
+                        "battleTeamSlot": -1,
+                        "skinId": 10601,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 10601,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "107": {
+                        "heroId": 107,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315599524,
+                        "artifactId": 11155,
+                        "pearlId": 0,
+                        "attachmentUid": 1015,
+                        "battleTeamSlot": -1,
+                        "skinId": 10707,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 10707,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "108": {
+                        "heroId": 108,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1498021732,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1005,
+                        "battleTeamSlot": -1,
+                        "skinId": 1010,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 1010,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "109": {
+                        "heroId": 109,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316075494,
+                        "artifactId": 14125,
+                        "pearlId": 0,
+                        "attachmentUid": 1034,
+                        "battleTeamSlot": -1,
+                        "skinId": 2002,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 2002,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "110": {
+                        "heroId": 110,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 1728179128,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1043,
+                        "battleTeamSlot": -1,
+                        "skinId": 1011,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 1011,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "111": {
+                        "heroId": 111,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316198455,
+                        "artifactId": 13015,
+                        "pearlId": 0,
+                        "attachmentUid": 1032,
+                        "battleTeamSlot": -1,
+                        "skinId": 11104,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11104,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "112": {
+                        "heroId": 112,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 315872117,
+                        "artifactId": 11012,
+                        "pearlId": 0,
+                        "attachmentUid": 1016,
+                        "battleTeamSlot": -1,
+                        "skinId": 11201,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11201,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "113": {
+                        "heroId": 113,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 30,
+                        "color": 3,
+                        "power": 2846227131,
+                        "artifactId": 12135,
+                        "pearlId": 0,
+                        "attachmentUid": 1037,
+                        "battleTeamSlot": -1,
+                        "skinId": 11302,
+                        "equipment": {
+                            "1": 4000,
+                            "2": 4000,
+                            "3": 4000,
+                            "4": 4000
+                        },
+                        "skin": null,
+                        "useSkin": 11302,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "114": {
+                        "heroId": 114,
+                        "level": 200,
+                        "order": 2,
+                        "star": 30,
+                        "color": 3,
+                        "power": 318551508,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1030,
+                        "battleTeamSlot": -1,
+                        "skinId": 11406,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11406,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "116": {
+                        "heroId": 116,
+                        "level": 1,
+                        "order": 0,
+                        "star": 30,
+                        "color": 3,
+                        "power": 316030379,
+                        "artifactId": 12115,
+                        "pearlId": 0,
+                        "attachmentUid": 1039,
+                        "battleTeamSlot": -1,
+                        "skinId": 11601,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 11601,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "201": {
+                        "heroId": 201,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314792783,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1052,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "204": {
+                        "heroId": 204,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314966453,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1020,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "205": {
+                        "heroId": 205,
+                        "level": 6000,
+                        "order": 19,
+                        "star": 22,
+                        "color": 2,
+                        "power": 377277067,
+                        "artifactId": 14115,
+                        "pearlId": 0,
+                        "attachmentUid": 1019,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "206": {
+                        "heroId": 206,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 315040980,
+                        "artifactId": 13045,
+                        "pearlId": 0,
+                        "attachmentUid": 1024,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "207": {
+                        "heroId": 207,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 319895697,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1026,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 4000,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "209": {
+                        "heroId": 209,
+                        "level": 700,
+                        "order": 5,
+                        "star": 22,
+                        "color": 2,
+                        "power": 318101698,
+                        "artifactId": 13025,
+                        "pearlId": 0,
+                        "attachmentUid": 1040,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "213": {
+                        "heroId": 213,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314958171,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1050,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "214": {
+                        "heroId": 214,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314970249,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1033,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "219": {
+                        "heroId": 219,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314954198,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1028,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "220": {
+                        "heroId": 220,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 315017108,
+                        "artifactId": 13055,
+                        "pearlId": 0,
+                        "attachmentUid": 1022,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "225": {
+                        "heroId": 225,
+                        "level": 1,
+                        "order": 0,
+                        "star": 21,
+                        "color": 2,
+                        "power": 314896717,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1023,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "226": {
+                        "heroId": 226,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314790741,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1041,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "304": {
+                        "heroId": 304,
+                        "level": 1,
+                        "order": 0,
+                        "star": 1,
+                        "color": 1,
+                        "power": 314540858,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1046,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "312": {
+                        "heroId": 312,
+                        "level": 350,
+                        "order": 3,
+                        "star": 30,
+                        "color": 1,
+                        "power": 319663885,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1053,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    },
+                    "313": {
+                        "heroId": 313,
+                        "level": 1,
+                        "order": 0,
+                        "star": 22,
+                        "color": 2,
+                        "power": 314956022,
+                        "artifactId": -1,
+                        "pearlId": 0,
+                        "attachmentUid": 1036,
+                        "battleTeamSlot": -1,
+                        "skinId": 0,
+                        "equipment": {
+                            "1": 1,
+                            "2": 1,
+                            "3": 1,
+                            "4": 1
+                        },
+                        "skin": null,
+                        "useSkin": 0,
+                        "equipCurQuench": {
+                            "1": 0,
+                            "2": 0,
+                            "3": 0,
+                            "4": 0
+                        },
+                        "curTrump": 0
+                    }
+                },
+                "heroSkin": {
+                    "101": 10103,
+                    "102": 2004,
+                    "103": 10304,
+                    "104": 1014,
+                    "105": 1013,
+                    "106": 10601,
+                    "107": 10707,
+                    "108": 1010,
+                    "109": 2002,
+                    "110": 1011,
+                    "111": 11104,
+                    "112": 11201,
+                    "113": 11302,
+                    "114": 11406,
+                    "115": 11502,
+                    "116": 11601,
+                    "117": 11703,
+                    "118": 11806,
+                    "119": 0,
+                    "120": 0,
+                    "121": 0,
+                    "201": 0,
+                    "202": 0,
+                    "203": 0,
+                    "204": 0,
+                    "205": 0,
+                    "206": 0,
+                    "207": 0,
+                    "208": 0,
+                    "209": 0,
+                    "210": 0,
+                    "211": 0,
+                    "212": 0,
+                    "213": 0,
+                    "214": 0,
+                    "215": 0,
+                    "216": 0,
+                    "217": 0,
+                    "218": 0,
+                    "219": 0,
+                    "220": 0,
+                    "221": 0,
+                    "222": 0,
+                    "223": 0,
+                    "224": 0,
+                    "225": 0,
+                    "226": 0,
+                    "227": 0,
+                    "228": 0,
+                    "301": 0,
+                    "302": 0,
+                    "303": 0,
+                    "304": 0,
+                    "305": 0,
+                    "306": 0,
+                    "307": 0,
+                    "308": 0,
+                    "309": 0,
+                    "310": 0,
+                    "311": 0,
+                    "312": 0,
+                    "313": 0,
+                    "314": 0
+                },
+                "weapon": {
+                    "weaponId": 8,
+                    "attachmentUid": 1001,
+                    "level": 150,
+                    "passiveSkill": null,
+                    "createTime": 0
+                }
+            }
+        }
+    }
+}

@@ -210,6 +210,13 @@
         .lineup-hero-avatar.placeholder{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-secondary);}
         .lineup-hero-info{flex:1;min-width:0;}
         .lineup-hero-name{font-size:11px;font-weight:500;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .lineup-hero-level{font-size:9px;color:var(--highlight);}
+        .lineup-hero-stats{display:flex;gap:3px;margin-top:2px;}
+        .stat-box{font-size:8px;padding:1px 4px;border-radius:3px;background:rgba(0,0,0,0.06);border:1px solid rgba(0,0,0,0.08);white-space:nowrap;}
+        .stat-power{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.2);color:#dc2626;}
+        .stat-hp{background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#16a34a;}
+        .stat-attack{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.2);color:#2563eb;}
+        .stat-speed{background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.2);color:#9333ea;}
         .lineup-hero-level{font-size:9px;color:var(--text-secondary);}
         .lineup-hero-pos{font-size:9px;color:var(--text-secondary);background:rgba(0,0,0,0.05);padding:1px 4px;border-radius:3px;}
         .lineup-team-btn{padding:3px 8px;font-size:10px;border-radius:4px;border:1px solid var(--item-border);background:transparent;color:var(--text-secondary);cursor:pointer;transition:all .2s;}
@@ -3960,6 +3967,34 @@ async function collectionUpgrade(statusEl) {
         ],
         UPGRADE_OPTIONS: [50, 10, 5, 1],
         
+        // 科技最大等级
+        LEGION_TECH_MAX_LEVEL: {
+            101: 60, 102: 50, 103: 40, 104: 30, 105: 20, 106: 20, 107: 20, 108: 20, 109: 30, 110: 30, 111: 30, 112: 30, 113: 30, 114: 30,
+            201: 60, 202: 50, 203: 40, 204: 30, 205: 20, 206: 20, 207: 20, 208: 20, 209: 30, 210: 30, 211: 30, 212: 30, 213: 30, 214: 30,
+            301: 60, 302: 50, 303: 40, 304: 30, 305: 20, 306: 20, 307: 20, 308: 20, 309: 30, 310: 30, 311: 30, 312: 30, 313: 30, 314: 30,
+            401: 60, 402: 50, 403: 40, 404: 30, 405: 20, 406: 20, 407: 20, 408: 20, 409: 30, 410: 30, 411: 30, 412: 30, 413: 30, 414: 30,
+            501: 60, 502: 50, 503: 40, 504: 30, 505: 20, 506: 20, 507: 20, 508: 20, 509: 30, 510: 30, 511: 30, 512: 30, 513: 30, 514: 30,
+            601: 60, 602: 50, 603: 40, 604: 30, 605: 20, 606: 20, 607: 20, 608: 20, 609: 30, 610: 30, 611: 30, 612: 30, 613: 30, 614: 30,
+        },
+        // 科技类型到科技ID的映射
+        LEGION_TECH_TYPE_MAP: {
+            1: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114],
+            2: [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214],
+            3: [301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314],
+            4: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414],
+            5: [501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514],
+            6: [601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614],
+        },
+        // 科技重置类型映射
+        LEGION_TECH_RESET_TYPE_MAP: {
+            1: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114],
+            2: [601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614],
+            3: [501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514],
+            4: [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214],
+            5: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414],
+            6: [301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314],
+        },
+        
         // 获取下一个进阶阈值等级
         getNextOrderLevel(currentLevel) {
             for (const threshold of this.LEVEL_ORDER_THRESHOLDS) {
@@ -4035,10 +4070,697 @@ async function collectionUpgrade(statusEl) {
             return { success: false, error: lastError };
         },
         
+        // 同步俱乐部科技（修复版：重置后刷新状态，添加验证）
+        async syncLegionResearch(targetResearch) {
+            if (!targetResearch || Object.keys(targetResearch).length === 0) {
+                return { success: true, message: '无科技数据需要同步' };
+            }
+            
+            console.log('[阵容助手] 开始同步科技...');
+            
+            // 获取当前科技状态
+            let roleInfo = await SharedUtils.sendCommand('role_getroleinfo', {});
+            let role = roleInfo?.role || roleInfo?._rawData?.role || roleInfo?.body?.role || roleInfo;
+            let currentResearch = role?.legionResearch || {};
+            
+            // 收集需要重置和升级的科技类型
+            const typesToReset = new Set();
+            const typesToUpgrade = new Set();
+            
+            for (const type of [1, 2, 3, 4, 5, 6]) {
+                const resetTechIds = this.LEGION_TECH_RESET_TYPE_MAP[type];
+                for (const techId of resetTechIds) {
+                    const currentLevel = currentResearch[techId] || 0;
+                    const targetLevel = targetResearch[techId] || 0;
+                    if (currentLevel !== targetLevel && (currentLevel > 0 || targetLevel > 0)) {
+                        typesToReset.add(type);
+                        break;
+                    }
+                }
+                
+                const techIds = this.LEGION_TECH_TYPE_MAP[type];
+                for (const techId of techIds) {
+                    const currentLevel = currentResearch[techId] || 0;
+                    const targetLevel = targetResearch[techId] || 0;
+                    if (currentLevel !== targetLevel && (currentLevel > 0 || targetLevel > 0)) {
+                        typesToUpgrade.add(type);
+                        break;
+                    }
+                }
+            }
+            
+            if (typesToReset.size === 0 && typesToUpgrade.size === 0) {
+                console.log('[阵容助手] 科技配置已匹配，无需调整');
+                return { success: true, message: '科技配置已匹配，无需调整' };
+            }
+            
+            console.log(`[阵容助手] 需要重置的类型: ${[...typesToReset].join(', ')}`);
+            console.log(`[阵容助手] 需要升级的类型: ${[...typesToUpgrade].join(', ')}`);
+            
+            // 先重置需要调整的科技类型
+            for (const type of typesToReset) {
+                try {
+                    await SharedUtils.sendCommand('legion_resetresearch', {
+                        advanced: false,
+                        type: type
+                    });
+                    console.log(`[阵容助手] 已重置科技类型 ${type}`);
+                    await SharedUtils.delay(0.3); // 等待服务器同步
+                } catch (err) {
+                    console.error(`[阵容助手] 重置科技类型 ${type} 失败:`, err);
+                }
+            }
+            
+            // 重置后重新获取科技状态
+            if (typesToReset.size > 0) {
+                await SharedUtils.delay(0.5);
+                roleInfo = await SharedUtils.sendCommand('role_getroleinfo', {});
+                role = roleInfo?.role || roleInfo?._rawData?.role || roleInfo?.body?.role || roleInfo;
+                currentResearch = role?.legionResearch || {};
+                console.log('[阵容助手] 已刷新科技状态');
+            }
+            
+            // 升级科技
+            let techApplied = 0;
+            const sortedTypes = [...typesToUpgrade].sort((a, b) => a - b);
+            
+            for (const type of sortedTypes) {
+                const techIds = this.LEGION_TECH_TYPE_MAP[type];
+                for (const techId of techIds) {
+                    const targetLevel = targetResearch[techId] || 0;
+                    if (targetLevel <= 0) continue;
+                    
+                    // 每次升级前获取最新状态
+                    const freshInfo = await SharedUtils.sendCommand('role_getroleinfo', {});
+                    const freshRole = freshInfo?.role || freshInfo?._rawData?.role || freshInfo?.body?.role || freshInfo;
+                    const freshResearch = freshRole?.legionResearch || {};
+                    let currentLevel = freshResearch[techId] || 0;
+                    
+                    if (currentLevel >= targetLevel) continue;
+                    
+                    const maxLevel = this.LEGION_TECH_MAX_LEVEL[techId];
+                    
+                    try {
+                        // 如果目标等级 >= 满级，直接用 isMax 一次升满
+                        if (targetLevel >= maxLevel) {
+                            await SharedUtils.sendCommand('legion_research', {
+                                isMax: true,
+                                researchId: techId
+                            });
+                            techApplied++;
+                            console.log(`[阵容助手] 科技 ${techId} 已升满`);
+                        } else {
+                            // 非满级：逐级升级直到目标等级
+                            while (currentLevel < targetLevel) {
+                                await SharedUtils.sendCommand('legion_research', {
+                                    isMax: false,
+                                    researchId: techId
+                                });
+                                currentLevel++;
+                            }
+                            techApplied++;
+                            console.log(`[阵容助手] 科技 ${techId} 已升级到 ${targetLevel} 级`);
+                        }
+                    } catch (err) {
+                        console.error(`[阵容助手] 升级科技 ${techId} 失败:`, err);
+                    }
+                }
+            }
+            
+            // 验证最终结果
+            await SharedUtils.delay(0.3);
+            const finalInfo = await SharedUtils.sendCommand('role_getroleinfo', {});
+            const finalRole = finalInfo?.role || finalInfo?._rawData?.role || finalInfo?.body?.role || finalInfo;
+            const finalResearch = finalRole?.legionResearch || {};
+            
+            let mismatched = [];
+            for (const [techId, targetLevel] of Object.entries(targetResearch)) {
+                const actualLevel = finalResearch[techId] || 0;
+                if (targetLevel > 0 && actualLevel !== targetLevel) {
+                    mismatched.push(`${techId}: 期望${targetLevel}实际${actualLevel}`);
+                }
+            }
+            
+            if (mismatched.length > 0) {
+                console.warn(`[阵容助手] 科技不匹配: ${mismatched.join(', ')}`);
+                SharedUtils.showtip(`部分科技未同步成功`, 'warning');
+            } else if (techApplied > 0) {
+                SharedUtils.showtip(`已同步 ${techApplied} 项俱乐部科技`, 'success');
+            }
+            
+            return { success: true, message: '科技同步完成' };
+        },
+        
         init() {
             this.loadSavedLineups();
             this.renderTeamButtons();
             this.bindEvents();
+        },
+        
+        // 通用重试执行器 - 每个步骤独立重试（优化版：更短延迟）
+        async retryStep(stepName, stepFn, verifyFn, maxRetries = 3) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    console.log(`[阵容助手] ${stepName} - 尝试 ${i + 1}/${maxRetries}`);
+                    const execResult = await stepFn();
+                    
+                    // 如果执行函数返回 skipVerify，直接成功
+                    if (execResult?.skipVerify) {
+                        console.log(`[阵容助手] ${stepName} - 跳过验证（无需操作）`);
+                        return { success: true };
+                    }
+                    
+                    await SharedUtils.delay(0.1);  // 缩短等待时间
+                    
+                    const verifyResult = await verifyFn();
+                    if (verifyResult.success) {
+                        console.log(`[阵容助手] ${stepName} - 成功`);
+                        return { success: true };
+                    }
+                    console.log(`[阵容助手] ${stepName} - 验证失败: ${verifyResult.message}`);
+                } catch (e) {
+                    console.error(`[阵容助手] ${stepName} - 执行失败:`, e);
+                }
+                // 只在失败时等待，且时间缩短
+                if (i < maxRetries - 1) {
+                    await SharedUtils.delay(0.2);
+                }
+            }
+            return { success: false };
+        },
+        
+        // 获取当前角色数据
+        async fetchRoleData() {
+            const result = await this.retryCommand('role_getroleinfo', {}, 3, 500);
+            const role = result?.result?.role || result?.result?._rawData?.role || 
+                         result?.result?.body?.role || result?.result || {};
+            return {
+                heroes: role?.heroes || {},
+                artifactBooks: role?.artifactBooks || {},
+                pearlMap: role?.pearlMap || {},
+                legionResearch: role?.legionResearch || {}
+            };
+        },
+        
+        // 获取当前阵容数据
+        async fetchTeamData() {
+            const result = await this.retryCommand('presetteam_getinfo', {}, 3, 500);
+            const info = result?.result?.presetTeamInfo || result?.presetTeamInfo || {};
+            const teamInfo = info?.presetTeamInfo?.[this.currentTeamId]?.teamInfo || 
+                            info?.[this.currentTeamId]?.teamInfo || {};
+            const weaponId = info?.presetTeamInfo?.[this.currentTeamId]?.weapon?.weaponId ||
+                            info?.[this.currentTeamId]?.weapon?.weaponId || null;
+            return { teamInfo, weaponId };
+        },
+        
+        async applyLineup(idx) {
+            const lineup = this.savedLineups[idx];
+            if (!lineup) return;
+            
+            const statusEl = document.getElementById('lineup-status');
+            statusEl.textContent = '🔄 应用中...';
+            
+            try {
+                // 步骤0: 切换槽位
+                if (lineup.teamId !== this.currentTeamId) {
+                    await this.retryCommand('presetteam_saveteam', { teamId: lineup.teamId }, 3, 500);
+                    this.currentTeamId = lineup.teamId;
+                    await SharedUtils.delay(0.5);
+                }
+                
+                const targetHeroes = lineup.heroes;
+                const targetHeroIds = new Set(targetHeroes.map(h => h.heroId));
+                
+                // 步骤1: 调整武将位置
+                await this._stepAdjustHeroes(targetHeroes, targetHeroIds, statusEl);
+                
+                // 步骤2: 应用武将等级
+                await this._stepApplyLevels(targetHeroes, statusEl);
+                
+                // 步骤3: 应用鱼灵
+                await this._stepApplyFish(targetHeroes, statusEl);
+                
+                // 步骤4: 应用鱼珠技能
+                await this._stepApplyPearlSkills(targetHeroes, statusEl);
+                
+                // 步骤5: 应用玩具
+                await this._stepApplyWeapon(lineup.weaponId, statusEl);
+                
+                // 步骤6: 应用装备淬炼
+                await this._stepApplyQuench(targetHeroes, statusEl);
+                
+                // 步骤7: 应用科技
+                if (lineup.legionResearch && Object.keys(lineup.legionResearch).length > 0) {
+                    statusEl.textContent = '🔄 同步科技...';
+                    await this.syncLegionResearch(lineup.legionResearch);
+                }
+                
+                // 步骤8: 保存阵容
+                await this.retryCommand('presetteam_saveteam', { teamId: this.currentTeamId }, 3, 500);
+                
+                statusEl.textContent = '✅ 就绪';
+                await this.refreshTeamInfo();
+                SharedUtils.showtip('阵容已应用', 'success');
+                
+            } catch (e) {
+                statusEl.textContent = '❌ 应用失败';
+                SharedUtils.showtip('应用失败: ' + e.message, 'error');
+                console.error('[阵容助手] 应用失败:', e);
+            }
+        },
+        
+        // 步骤1: 调整武将位置（优化版）
+        async _stepAdjustHeroes(targetHeroes, targetHeroIds, statusEl) {
+            statusEl.textContent = '🔄 调整武将位置...';
+            
+            // 一次性获取数据
+            let roleData = await this.fetchRoleData();
+            let teamData = await this.fetchTeamData();
+            
+            // 构建attachmentUid映射
+            const attachmentToHero = {};
+            for (const [id, hero] of Object.entries(roleData.heroes)) {
+                if (hero.attachmentUid && hero.attachmentUid !== -1) {
+                    attachmentToHero[hero.attachmentUid] = Number(id);
+                }
+            }
+            
+            // attachmentUid交换 - 每对独立重试
+            for (const targetHero of targetHeroes) {
+                if (!targetHero.attachmentUid || targetHero.attachmentUid === -1) continue;
+                
+                // 检查是否已经正确
+                if (attachmentToHero[targetHero.attachmentUid] === targetHero.heroId) continue;
+                
+                await this.retryStep(
+                    `交换武将淬炼(${targetHero.heroId})`,
+                    async () => {
+                        let currentHolderId = attachmentToHero[targetHero.attachmentUid];
+                        if (currentHolderId && currentHolderId !== targetHero.heroId) {
+                            await SharedUtils.sendCommand('hero_exchange', {
+                                heroId: currentHolderId,
+                                targetHeroId: targetHero.heroId
+                            });
+                            // 更新本地缓存
+                            attachmentToHero[targetHero.attachmentUid] = targetHero.heroId;
+                        } else {
+                            return { skipVerify: true };
+                        }
+                    },
+                    async () => {
+                        const freshData = await this.fetchRoleData();
+                        const hero = freshData.heroes[String(targetHero.heroId)];
+                        if (hero?.attachmentUid === targetHero.attachmentUid) {
+                            return { success: true };
+                        }
+                        return { success: false, message: 'attachmentUid不匹配' };
+                    },
+                    3
+                );
+            }
+            
+            // 调整阵容位置 - 批量处理
+            for (const targetHero of targetHeroes) {
+                const currentHero = teamData.teamInfo[targetHero.position];
+                
+                // 如果位置正确，跳过
+                if (currentHero?.heroId === targetHero.heroId) continue;
+                
+                await this.retryStep(
+                    `调整位置${targetHero.position + 1}`,
+                    async () => {
+                        const freshTeamData = await this.fetchTeamData();
+                        const currentSlotHero = freshTeamData.teamInfo[targetHero.position];
+                        
+                        if (currentSlotHero?.heroId === targetHero.heroId) {
+                            return { skipVerify: true };
+                        }
+                        
+                        // 如果该武将在其他位置，先下阵
+                        for (let pos = 0; pos < 5; pos++) {
+                            const h = freshTeamData.teamInfo[pos];
+                            if (h?.heroId === targetHero.heroId) {
+                                await SharedUtils.sendCommand('hero_gobackbattle', { slot: pos });
+                                break;
+                            }
+                        }
+                        
+                        // 下阵当前位置的武将（如果不在目标阵容中）
+                        if (currentSlotHero?.heroId && !targetHeroIds.has(currentSlotHero.heroId)) {
+                            await SharedUtils.sendCommand('hero_gobackbattle', { slot: targetHero.position });
+                        }
+                        
+                        // 上阵目标武将
+                        await SharedUtils.sendCommand('hero_gointobattle', {
+                            heroId: targetHero.heroId,
+                            slot: targetHero.position
+                        });
+                    },
+                    async () => {
+                        teamData = await this.fetchTeamData();
+                        const slotHero = teamData.teamInfo[targetHero.position];
+                        if (slotHero?.heroId === targetHero.heroId) {
+                            return { success: true };
+                        }
+                        return { success: false, message: `位置${targetHero.position}武将不正确` };
+                    },
+                    3
+                );
+            }
+        },
+        
+        // 步骤2: 应用武将等级（优化版：按进阶点分段升级）
+        async _stepApplyLevels(targetHeroes, statusEl) {
+            const hasLevelData = targetHeroes.some(h => h.level && h.level > 0);
+            if (!hasLevelData) return;
+            
+            statusEl.textContent = '🔄 调整等级...';
+            let applied = 0;
+            
+            const roleData = await this.fetchRoleData();
+            
+            for (const targetHero of targetHeroes) {
+                if (!targetHero.level || targetHero.level <= 0) continue;
+                
+                const heroData = roleData.heroes[String(targetHero.heroId)];
+                let currentLevel = heroData?.level || 1;
+                
+                if (currentLevel === targetHero.level) continue;
+                
+                const result = await this.retryStep(
+                    `等级武将${targetHero.heroId}`,
+                    async () => {
+                        const freshData = await this.fetchRoleData();
+                        const freshHero = freshData.heroes[String(targetHero.heroId)];
+                        let lvl = freshHero?.level || 1;
+                        let order = freshHero?.order || 0;
+                        
+                        if (lvl === targetHero.level) return { skipVerify: true };
+                        
+                        // 等级高于目标，重生
+                        if (lvl > targetHero.level) {
+                            await SharedUtils.sendCommand('hero_rebirth', { heroId: targetHero.heroId });
+                            lvl = 1;
+                            order = 0;
+                        }
+                        
+                        // 获取所有需要经过的进阶点
+                        const orderPoints = this.LEVEL_ORDER_THRESHOLDS
+                            .map(t => t.level)
+                            .filter(l => l > lvl && l <= targetHero.level);
+                        
+                        // 分段升级：每段升到下一个进阶点或目标等级
+                        const segments = [...orderPoints, targetHero.level];
+                        
+                        for (const targetLvl of segments) {
+                            // 先确保当前进阶状态正确
+                            const expectedOrder = this.getOrder(lvl);
+                            while (order < expectedOrder) {
+                                await SharedUtils.sendCommand('hero_heroupgradeorder', { heroId: targetHero.heroId });
+                                order++;
+                            }
+                            
+                            // 升级到目标等级（使用允许的步长）
+                            while (lvl < targetLvl) {
+                                const remaining = targetLvl - lvl;
+                                // 优先使用大步长：50 > 10 > 5 > 1
+                                let step = 1;
+                                if (remaining >= 50) step = 50;
+                                else if (remaining >= 10) step = 10;
+                                else if (remaining >= 5) step = 5;
+                                
+                                await SharedUtils.sendCommand('hero_heroupgradelevel', {
+                                    heroId: targetHero.heroId,
+                                    upgradeNum: step
+                                });
+                                lvl += step;
+                            }
+                        }
+                        
+                        // 最后确保进阶完成
+                        const finalOrder = this.getOrder(lvl);
+                        while (order < finalOrder) {
+                            await SharedUtils.sendCommand('hero_heroupgradeorder', { heroId: targetHero.heroId });
+                            order++;
+                        }
+                    },
+                    async () => {
+                        const freshData = await this.fetchRoleData();
+                        const level = freshData.heroes[String(targetHero.heroId)]?.level || 0;
+                        if (level === targetHero.level) return { success: true };
+                        return { success: false, message: `等级${level}!=${targetHero.level}` };
+                    },
+                    3
+                );
+                
+                if (result.success) applied++;
+            }
+            
+            if (applied > 0) {
+                SharedUtils.showtip(`已调整 ${applied} 个武将等级`, 'success');
+            }
+        },
+        
+        // 步骤3: 应用鱼灵（优化版）
+        async _stepApplyFish(targetHeroes, statusEl) {
+            const hasFishData = targetHeroes.some(h => h.fishId || h.artifactId);
+            if (!hasFishData) return;
+            
+            statusEl.textContent = '🔄 装备鱼灵...';
+            let applied = 0;
+            
+            // 一次性获取数据
+            let roleData = await this.fetchRoleData();
+            
+            // 构建映射
+            const fishToArtifact = {};
+            for (const [fishId, book] of Object.entries(roleData.artifactBooks)) {
+                if (book.artifactId && book.artifactId !== -1) {
+                    fishToArtifact[Number(fishId)] = book.artifactId;
+                }
+            }
+            
+            for (const targetHero of targetHeroes) {
+                if (!targetHero.fishId && !targetHero.artifactId) continue;
+                
+                const artifactId = targetHero.artifactId || fishToArtifact[targetHero.fishId];
+                if (!artifactId) continue;
+                
+                // 检查是否已经正确装备
+                const hero = roleData.heroes[String(targetHero.heroId)];
+                if (hero?.artifactId === artifactId) continue;
+                
+                const result = await this.retryStep(
+                    `鱼灵武将${targetHero.heroId}`,
+                    async () => {
+                        const freshData = await this.fetchRoleData();
+                        
+                        // 检查当前持有者并卸载
+                        for (const [hid, h] of Object.entries(freshData.heroes)) {
+                            if (h.artifactId === artifactId && Number(hid) !== targetHero.heroId) {
+                                await SharedUtils.sendCommand('artifact_unload', { heroId: Number(hid) });
+                                break;
+                            }
+                        }
+                        
+                        // 装备到目标武将
+                        await SharedUtils.sendCommand('artifact_load', {
+                            heroId: targetHero.heroId,
+                            itemId: artifactId,
+                            pearlId: targetHero.pearlId || 0
+                        });
+                    },
+                    async () => {
+                        roleData = await this.fetchRoleData();
+                        const h = roleData.heroes[String(targetHero.heroId)];
+                        if (h?.artifactId === artifactId) return { success: true };
+                        return { success: false, message: '鱼灵装备不匹配' };
+                    },
+                    3
+                );
+                
+                if (result.success) applied++;
+            }
+            
+            if (applied > 0) {
+                SharedUtils.showtip(`已装备 ${applied} 个鱼灵`, 'success');
+            }
+        },
+        
+        // 步骤4: 应用鱼珠技能（优化版）
+        async _stepApplyPearlSkills(targetHeroes, statusEl) {
+            const hasSkillData = targetHeroes.some(h => h.skillId);
+            if (!hasSkillData) return;
+            
+            statusEl.textContent = '🔄 切换鱼珠技能...';
+            let applied = 0;
+            
+            // 一次性获取数据
+            let roleData = await this.fetchRoleData();
+            
+            for (const targetHero of targetHeroes) {
+                if (!targetHero.pearlId) continue;
+                
+                const pearlData = roleData.pearlMap[targetHero.pearlId];
+                const currentSkillId = pearlData?.skillId || null;
+                const targetSkillId = targetHero.skillId || null;
+                
+                // 已正确，跳过
+                if (currentSkillId === targetSkillId) continue;
+                
+                const result = await this.retryStep(
+                    `鱼珠技能武将${targetHero.heroId}`,
+                    async () => {
+                        const freshData = await this.fetchRoleData();
+                        const freshPearl = freshData.pearlMap[targetHero.pearlId];
+                        const currSkill = freshPearl?.skillId || null;
+                        
+                        // 无需技能
+                        if (!targetSkillId) {
+                            if (currSkill) {
+                                await SharedUtils.sendCommand('pearl_unloadskill', { pearlId: targetHero.pearlId });
+                            }
+                            return { skipVerify: true };
+                        }
+                        
+                        // 已正确
+                        if (currSkill === targetSkillId) return { skipVerify: true };
+                        
+                        // 查找持有者
+                        let holderPearlId = null;
+                        for (const [pid, pdata] of Object.entries(freshData.pearlMap)) {
+                            if (Number(pid) !== targetHero.pearlId && pdata?.skillId === targetSkillId) {
+                                holderPearlId = Number(pid);
+                                break;
+                            }
+                        }
+                        
+                        if (holderPearlId) {
+                            await SharedUtils.sendCommand('pearl_exchangeskill', {
+                                pearlId1: targetHero.pearlId,
+                                pearlId2: holderPearlId
+                            });
+                        } else {
+                            await SharedUtils.sendCommand('pearl_replaceskill', {
+                                pearlId: targetHero.pearlId,
+                                skillId: targetSkillId
+                            });
+                        }
+                    },
+                    async () => {
+                        roleData = await this.fetchRoleData();
+                        const freshPearl = roleData.pearlMap[targetHero.pearlId];
+                        const currSkill = freshPearl?.skillId || null;
+                        if (currSkill === targetSkillId) return { success: true };
+                        return { success: false, message: `技能${currSkill}!=${targetSkillId}` };
+                    },
+                    3
+                );
+                
+                if (result.success) applied++;
+            }
+            
+            if (applied > 0) {
+                SharedUtils.showtip(`已切换 ${applied} 个鱼珠技能`, 'success');
+            }
+        },
+        
+        // 步骤5: 应用玩具（优化版）
+        async _stepApplyWeapon(targetWeaponId, statusEl) {
+            if (targetWeaponId === undefined || targetWeaponId === null) return;
+            
+            // 先检查是否需要切换
+            const teamData = await this.fetchTeamData();
+            if (teamData.weaponId === targetWeaponId) return;
+            
+            statusEl.textContent = '🔄 切换玩具...';
+            
+            await this.retryStep(
+                '切换玩具',
+                async () => {
+                    await SharedUtils.sendCommand('lordweapon_changedefaultweapon', { weaponId: targetWeaponId });
+                },
+                async () => {
+                    const freshTeamData = await this.fetchTeamData();
+                    if (freshTeamData.weaponId === targetWeaponId) return { success: true };
+                    return { success: false, message: '玩具不匹配' };
+                },
+                2
+            );
+        },
+        
+        // 步骤6: 应用装备淬炼（优化版）
+        async _stepApplyQuench(targetHeroes, statusEl) {
+            const hasQuenchData = targetHeroes.some(h => h.equipCurQuench || h.equipment);
+            if (!hasQuenchData) return;
+            
+            statusEl.textContent = '🔄 切换淬炼槽位...';
+            let applied = 0;
+            
+            // 一次性获取数据
+            let roleData = await this.fetchRoleData();
+            
+            for (const targetHero of targetHeroes) {
+                if (!targetHero.equipment && !targetHero.equipCurQuench) continue;
+                
+                for (let partId = 1; partId <= 4; partId++) {
+                    let targetQuenchId = null;
+                    if (targetHero.equipCurQuench?.[partId] !== undefined) {
+                        targetQuenchId = targetHero.equipCurQuench[partId];
+                    } else if (targetHero.equipment?.[partId]?.curQuenchId !== undefined) {
+                        targetQuenchId = targetHero.equipment[partId].curQuenchId;
+                    }
+                    if (targetQuenchId === null) continue;
+                    
+                    // 检查是否已正确
+                    const equip = roleData.heroes[String(targetHero.heroId)]?.equipment?.[partId];
+                    const currentQuenchId = equip?.curQuenchId || 0;
+                    if (currentQuenchId === targetQuenchId) continue;
+                    
+                    const result = await this.retryStep(
+                        `淬炼武将${targetHero.heroId}部位${partId}`,
+                        async () => {
+                            const freshData = await this.fetchRoleData();
+                            const freshEquip = freshData.heroes[String(targetHero.heroId)]?.equipment?.[partId];
+                            if (!freshEquip) return { skipVerify: true };
+                            
+                            const currId = freshEquip.curQuenchId || 0;
+                            if (currId === targetQuenchId) return { skipVerify: true };
+                            
+                            const targetQuenches = targetQuenchId === 0 ? freshEquip.quenches : freshEquip.quenches2;
+                            if (!targetQuenches || Object.keys(targetQuenches).length === 0) return { skipVerify: true };
+                            
+                            await SharedUtils.sendCommand('equipment_confirm', {
+                                heroId: targetHero.heroId,
+                                part: partId,
+                                quenchId: targetQuenchId,
+                                quenches: targetQuenches
+                            });
+                        },
+                        async () => {
+                            roleData = await this.fetchRoleData();
+                            const freshEquip = roleData.heroes[String(targetHero.heroId)]?.equipment?.[partId];
+                            const currId = freshEquip?.curQuenchId || 0;
+                            if (currId === targetQuenchId) return { success: true };
+                            return { success: false, message: '淬炼槽位不匹配' };
+                        },
+                        2
+                    );
+                    
+                    if (result.success) applied++;
+                }
+            }
+            
+            if (applied > 0) {
+                SharedUtils.showtip(`已切换 ${applied} 个淬炼槽位`, 'success');
+            }
+        },
+        
+        deleteLineup(idx) {
+            this.savedLineups.splice(idx, 1);
+            this.saveLineupsToStorage();
+            this.renderSavedList();
+            SharedUtils.showtip('阵容已删除', 'info');
         },
         
         getHeroName(heroId) {
@@ -4224,6 +4946,14 @@ async function collectionUpgrade(statusEl) {
             const container = document.getElementById('lineup-heroes');
             if (!container) return;
             
+            // 格式化数值
+            const formatNum = (num) => {
+                if (!num) return '0';
+                if (num >= 100000000) return (num / 100000000).toFixed(1) + '亿';
+                if (num >= 10000) return (num / 10000).toFixed(1) + '万';
+                return num.toString();
+            };
+            
             const heroes = [];
             for (let i = 0; i < 5; i++) {
                 const hero = this.currentTeamInfo?.[i];
@@ -4233,7 +4963,11 @@ async function collectionUpgrade(statusEl) {
                         position: i,
                         heroId: hero.heroId,
                         level: hero.level || heroData.level,
-                        name: this.getHeroName(hero.heroId)
+                        name: this.getHeroName(hero.heroId),
+                        hp: heroData.hp || 0,
+                        power: heroData.power || 0,
+                        attack: heroData.attack || 0,
+                        speed: heroData.speed || 0
                     });
                 } else {
                     heroes.push({ position: i, heroId: null, empty: true });
@@ -4248,8 +4982,18 @@ async function collectionUpgrade(statusEl) {
                     <span class="lineup-hero-pos">${h.position + 1}</span>
                     <div class="lineup-hero-avatar placeholder">${h.name.substring(0, 2)}</div>
                     <div class="lineup-hero-info">
-                        <div class="lineup-hero-name">${h.name}</div>
-                        <div class="lineup-hero-level">${h.level ? 'Lv.' + h.level : ''}</div>
+                        <div style="display:flex;align-items:center;gap:4px;">
+                            <span class="lineup-hero-name" style="font-weight:600;">${h.name}</span>
+                            <span class="lineup-hero-level" style="color:var(--highlight);">${h.level ? 'Lv.' + h.level : ''}</span>
+                        </div>
+                        <div class="lineup-hero-stats">
+                            <span class="stat-box stat-power">⚔️${formatNum(h.power)}</span>
+                            <span class="stat-box stat-hp">❤️${formatNum(h.hp)}</span>
+                        </div>
+                        <div class="lineup-hero-stats">
+                            <span class="stat-box stat-attack">🗡️${formatNum(h.attack)}</span>
+                            <span class="stat-box stat-speed">⚡${h.speed}</span>
+                        </div>
                     </div>
                 </div>`;
             }).join('');
@@ -4370,12 +5114,18 @@ async function collectionUpgrade(statusEl) {
                 return;
             }
             
+            // 获取当前科技数据
+            const roleInfo = await SharedUtils.sendCommand('role_getroleinfo', {});
+            const role = roleInfo?.role || roleInfo?._rawData?.role || roleInfo?.body?.role || roleInfo;
+            const legionResearch = role?.legionResearch || {};
+            
             const lineup = {
                 id: Date.now().toString(36) + Math.random().toString(36).substr(2, 9),
                 name: `阵容${this.currentTeamId} - ${new Date().toLocaleTimeString()}`,
                 teamId: this.currentTeamId,
                 heroes: heroes,
                 weaponId: this.currentWeaponId,  // 玩具ID
+                legionResearch: legionResearch,  // 科技数据
                 savedAt: Date.now()
             };
             
@@ -4517,516 +5267,6 @@ async function collectionUpgrade(statusEl) {
                     closeDialog();
                 }
             };
-        },
-        
-        async applyLineup(idx) {
-            const lineup = this.savedLineups[idx];
-            if (!lineup) return;
-            
-            const statusEl = document.getElementById('lineup-status');
-            statusEl.textContent = '🔄 应用中...';
-            
-            try {
-                // 先切换到对应槽位
-                if (lineup.teamId !== this.currentTeamId) {
-                    await this.retryCommand('presetteam_saveteam', { teamId: lineup.teamId }, 3, 500);
-                    await SharedUtils.delay(0.5);
-                    this.currentTeamId = lineup.teamId;
-                }
-                
-                // 获取当前阵容
-                const presetResult = await this.retryCommand('presetteam_getinfo', {}, 3, 500);
-                // 尝试从不同位置获取数据（兼容游戏原始页面和桥接模式）
-                const presetTeamInfo = presetResult?.result?.presetTeamInfo || 
-                                       presetResult?.result?._rawData?.presetTeamInfo || 
-                                       presetResult?.result?.body?.presetTeamInfo || 
-                                       presetResult?.presetTeamInfo ||
-                                       presetResult?._rawData?.presetTeamInfo || 
-                                       presetResult?.body?.presetTeamInfo || {};
-                const presetInfo = presetTeamInfo?.presetTeamInfo || presetTeamInfo || {};
-                const currentTeam = presetInfo[this.currentTeamId] || presetInfo[String(this.currentTeamId)];
-                const currentTeamInfo = currentTeam?.teamInfo || {};
-                
-                // 获取当前阵容中的武将列表
-                const currentHeroes = [];
-                for (let i = 0; i < 5; i++) {
-                    const hero = currentTeamInfo[i];
-                    if (hero?.heroId) {
-                        currentHeroes.push({ position: i, heroId: hero.heroId });
-                    }
-                }
-                
-                // 目标阵容武将ID集合
-                const targetHeroIds = new Set(lineup.heroes.map(h => h.heroId));
-                // 当前阵容武将ID集合
-                const currentHeroIds = new Set(currentHeroes.map(h => h.heroId));
-                
-                // 关键：先获取最新的角色数据（包含 attachmentUid 信息）
-                const roleInfoResult = await this.retryCommand('role_getroleinfo', {}, 3, 500);
-                const roleInfoData = roleInfoResult?.result?.role || roleInfoResult?.result?._rawData?.role || roleInfoResult?.result?.body?.role || roleInfoResult?.result || {};
-                const latestHeroesData = roleInfoData?.heroes || this.roleHeroesData;
-                
-                // 关键：构建 attachmentUid -> heroId 的映射
-                const attachmentToHero = {};
-                for (const [id, hero] of Object.entries(latestHeroesData)) {
-                    if (hero.attachmentUid && hero.attachmentUid !== -1) {
-                        attachmentToHero[hero.attachmentUid] = Number(id);
-                    }
-                }
-                
-                console.log('[阵容助手] attachmentUid映射:', attachmentToHero);
-                
-                // 关键：处理 attachmentUid 交换 - 这是淬炼正确恢复的核心
-                // 使用Set记录已经处理过的武将，避免重复交换
-                const processedHeroes = new Set();
-                
-                for (const targetHero of lineup.heroes) {
-                    if (!targetHero.attachmentUid || targetHero.attachmentUid === -1) continue;
-                    
-                    // 如果这个武将已经被处理过，跳过
-                    if (processedHeroes.has(targetHero.heroId)) continue;
-                    
-                    const currentHolderId = attachmentToHero[targetHero.attachmentUid];
-                    
-                    if (currentHolderId && currentHolderId !== targetHero.heroId) {
-                        // 如果持有者也被处理过，跳过（两个武将之间只需要交换一次）
-                        if (processedHeroes.has(currentHolderId)) continue;
-                        
-                        const holderInTeam = currentHeroIds.has(currentHolderId);
-                        const targetInTeam = currentHeroIds.has(targetHero.heroId);
-                        
-                        console.log(`[阵容助手] 检测到 attachmentUid ${targetHero.attachmentUid} 被 武将${currentHolderId} 持有，目标武将 ${targetHero.heroId}`);
-                        
-                        // 如果两个武将都不在阵容中，先让其中一个上阵
-                        if (!holderInTeam && !targetInTeam) {
-                            const emptySlot = currentHeroes.length < 5 ? currentHeroes.length : 0;
-                            try {
-                                await this.retryCommand('hero_gointobattle', {
-                                    heroId: currentHolderId,
-                                    slot: emptySlot
-                                }, 3, 400);
-                            } catch (e) {}
-                            await SharedUtils.delay(0.4);
-                            
-                            try {
-                                await this.retryCommand('hero_gointobattle', {
-                                    heroId: targetHero.heroId,
-                                    slot: emptySlot + 1
-                                }, 3, 400);
-                            } catch (e) {}
-                            await SharedUtils.delay(0.4);
-                            
-                            // 更新当前阵容
-                            currentHeroes.push({ position: emptySlot, heroId: currentHolderId });
-                            currentHeroes.push({ position: emptySlot + 1, heroId: targetHero.heroId });
-                            currentHeroIds.add(currentHolderId);
-                            currentHeroIds.add(targetHero.heroId);
-                        }
-                        
-                        // 使用 hero_exchange 交换武将（包括装备/淬炼状态）
-                        let exchangeSuccess = false;
-                        for (let retry = 0; retry < 3; retry++) {
-                            try {
-                                const result = await this.retryCommand('hero_exchange', {
-                                    heroId: currentHolderId,
-                                    targetHeroId: targetHero.heroId
-                                }, 1, 400);  // retryCommand内部已经有重试，这里设为1
-                                if (result.success) {
-                                    console.log(`[阵容助手] 已交换 武将${currentHolderId} 和 武将${targetHero.heroId}`);
-                                    exchangeSuccess = true;
-                                    break;
-                                }
-                            } catch (e) {
-                                console.error(`[阵容助手] 交换失败(尝试${retry + 1}):`, e);
-                            }
-                            // 失败后等待更长时间再重试
-                            await SharedUtils.delay(0.8);
-                        }
-                        
-                        if (exchangeSuccess) {
-                            // 标记两个武将都已处理
-                            processedHeroes.add(currentHolderId);
-                            processedHeroes.add(targetHero.heroId);
-                            // 成功后等待服务器同步
-                            await SharedUtils.delay(0.6);
-                        } else {
-                            console.error(`[阵容助手] 交换最终失败，跳过此对武将`);
-                        }
-                    }
-                }
-                
-                // 重新获取最新数据并验证交换结果
-                await SharedUtils.delay(0.8);  // 增加等待时间确保服务器同步
-                
-                const refreshResult = await this.retryCommand('role_getroleinfo', {}, 3, 500);
-                const refreshRole = refreshResult?.result?.role || refreshResult?.result?._rawData?.role || refreshResult?.result?.body?.role || refreshResult?.result || {};
-                this.roleHeroesData = refreshRole?.heroes || this.roleHeroesData;
-                
-                // 更新 attachmentUid 映射
-                for (const [id, hero] of Object.entries(this.roleHeroesData)) {
-                    if (hero.attachmentUid && hero.attachmentUid !== -1) {
-                        attachmentToHero[hero.attachmentUid] = Number(id);
-                    }
-                }
-                
-                // 验证所有目标武将的attachmentUid是否正确
-                let needRetry = false;
-                for (const targetHero of lineup.heroes) {
-                    if (!targetHero.attachmentUid || targetHero.attachmentUid === -1) continue;
-                    const actualHolderId = attachmentToHero[targetHero.attachmentUid];
-                    if (actualHolderId !== targetHero.heroId) {
-                        console.log(`[阵容助手] 验证失败: attachmentUid ${targetHero.attachmentUid} 期望武将${targetHero.heroId}，实际被武将${actualHolderId}持有`);
-                        needRetry = true;
-                        break;
-                    }
-                }
-                
-                if (needRetry) {
-                    console.log('[阵容助手] 检测到交换未完成，等待后重试...');
-                    await SharedUtils.delay(1.0);
-                    // 可以在这里添加重试逻辑，但为了简单起见，先只记录日志
-                }
-                
-                // 重新获取当前阵容
-                const presetResult2 = await this.retryCommand('presetteam_getinfo', {}, 3, 500);
-                const presetTeamInfo2 = presetResult2?.result?.presetTeamInfo || 
-                                        presetResult2?.result?._rawData?.presetTeamInfo || 
-                                        presetResult2?.result?.body?.presetTeamInfo || 
-                                        presetResult2?.presetTeamInfo ||
-                                        presetResult2?._rawData?.presetTeamInfo || 
-                                        presetResult2?.body?.presetTeamInfo || {};
-                const presetInfo2 = presetTeamInfo2?.presetTeamInfo || presetTeamInfo2 || {};
-                const currentTeam2 = presetInfo2[this.currentTeamId] || presetInfo2[String(this.currentTeamId)];
-                const currentTeamInfo2 = currentTeam2?.teamInfo || {};
-                
-                currentHeroes.length = 0;
-                currentHeroIds.clear();
-                for (let i = 0; i < 5; i++) {
-                    const hero = currentTeamInfo2[i];
-                    if (hero?.heroId) {
-                        currentHeroes.push({ position: i, heroId: hero.heroId });
-                        currentHeroIds.add(hero.heroId);
-                    }
-                }
-                
-                // 1. 下阵不需要的武将
-                for (const hero of currentHeroes) {
-                    if (!targetHeroIds.has(hero.heroId)) {
-                        await this.retryCommand('hero_gobackbattle', { slot: hero.position }, 3, 400);
-                        await SharedUtils.delay(0.4);
-                    }
-                }
-                
-                // 等待服务端状态同步
-                await SharedUtils.delay(0.5);
-                
-                // 重新获取当前阵容
-                const presetResult3 = await this.retryCommand('presetteam_getinfo', {}, 3, 500);
-                const presetTeamInfo3 = presetResult3?.result?.presetTeamInfo || 
-                                        presetResult3?.result?._rawData?.presetTeamInfo || 
-                                        presetResult3?.result?.body?.presetTeamInfo || 
-                                        presetResult3?.presetTeamInfo ||
-                                        presetResult3?._rawData?.presetTeamInfo || 
-                                        presetResult3?.body?.presetTeamInfo || {};
-                const presetInfo3 = presetTeamInfo3?.presetTeamInfo || presetTeamInfo3 || {};
-                const currentTeam3 = presetInfo3[this.currentTeamId] || presetInfo3[String(this.currentTeamId)];
-                const currentTeamInfo3 = currentTeam3?.teamInfo || {};
-                
-                currentHeroes.length = 0;
-                for (let i = 0; i < 5; i++) {
-                    const hero = currentTeamInfo3[i];
-                    if (hero?.heroId) {
-                        currentHeroes.push({ position: i, heroId: hero.heroId });
-                    }
-                }
-                
-                // 2. 上阵需要的武将
-                for (const targetHero of lineup.heroes) {
-                    const currentHero = currentHeroes.find(h => h.heroId === targetHero.heroId);
-                    if (!currentHero) {
-                        // 武将不在当前阵容中，需要上阵
-                        await this.retryCommand('hero_gointobattle', {
-                            heroId: targetHero.heroId,
-                            slot: targetHero.position
-                        }, 3, 400);
-                        await SharedUtils.delay(0.4);
-                    } else if (currentHero.position !== targetHero.position) {
-                        // 武将位置不对，先下阵再上阵到正确位置
-                        await this.retryCommand('hero_gobackbattle', { slot: currentHero.position }, 3, 400);
-                        await SharedUtils.delay(0.4);
-                        await this.retryCommand('hero_gointobattle', {
-                            heroId: targetHero.heroId,
-                            slot: targetHero.position
-                        }, 3, 400);
-                        await SharedUtils.delay(0.4);
-                    }
-                }
-                
-                // 等待服务端状态同步
-                await SharedUtils.delay(0.5);
-                
-                // 3. 应用武将等级
-                let levelApplied = 0;
-                for (const targetHero of lineup.heroes) {
-                    if (!targetHero.level || targetHero.level <= 0) continue;
-                    
-                    const heroData = this.roleHeroesData[String(targetHero.heroId)];
-                    let currentLevel = heroData?.level || 1;
-                    let currentOrder = heroData?.order || 0;
-                    
-                    if (currentLevel !== targetHero.level) {
-                        try {
-                            // 如果当前等级高于目标等级，先重生
-                            if (currentLevel > targetHero.level) {
-                                await SharedUtils.sendCommand('hero_rebirth', { heroId: targetHero.heroId });
-                                await SharedUtils.delay(0.3);
-                                // 重生后重新获取当前等级和阶数
-                                currentLevel = 1;
-                                currentOrder = 0;
-                            }
-                            
-                            // 确保进阶状态正确（重生后可能阶数不对）
-                            const expectedOrder = this.getOrder(currentLevel);
-                            if (currentOrder < expectedOrder) {
-                                try {
-                                    const result = await SharedUtils.sendCommand('hero_heroupgradeorder', { heroId: targetHero.heroId });
-                                    if (result?.role?.heroes?.[targetHero.heroId]?.order !== undefined) {
-                                        currentOrder = result.role.heroes[targetHero.heroId].order;
-                                    } else {
-                                        currentOrder = expectedOrder;
-                                    }
-                                } catch (e) {}
-                                await SharedUtils.delay(0.3);
-                            }
-                            
-                            // 升级到目标等级（带自动进阶）
-                            let actualLevel = currentLevel;
-                            while (actualLevel < targetHero.level) {
-                                const nextOrderLevel = this.getNextOrderLevel(actualLevel);
-                                const maxAllowed = nextOrderLevel ? nextOrderLevel - actualLevel : targetHero.level - actualLevel;
-                                const remaining = targetHero.level - actualLevel;
-                                const stepLimit = Math.min(maxAllowed, remaining);
-                                
-                                let upgradeNum = 1;
-                                for (const num of this.UPGRADE_OPTIONS) {
-                                    if (num <= stepLimit) {
-                                        upgradeNum = num;
-                                        break;
-                                    }
-                                }
-                                
-                                await SharedUtils.sendCommand('hero_heroupgradelevel', {
-                                    heroId: targetHero.heroId,
-                                    upgradeNum: upgradeNum
-                                });
-                                actualLevel += upgradeNum;
-                                await SharedUtils.delay(0.2);
-                                
-                                // 检查是否需要进阶
-                                if (nextOrderLevel && actualLevel >= nextOrderLevel) {
-                                    try {
-                                        const result = await SharedUtils.sendCommand('hero_heroupgradeorder', { heroId: targetHero.heroId });
-                                        if (result?.role?.heroes?.[targetHero.heroId]?.order !== undefined) {
-                                            currentOrder = result.role.heroes[targetHero.heroId].order;
-                                        } else {
-                                            currentOrder++;
-                                        }
-                                    } catch (e) {}
-                                    await SharedUtils.delay(0.3);
-                                }
-                            }
-                            levelApplied++;
-                        } catch (e) {
-                            console.log(`[阵容助手] 武将 ${targetHero.heroId} 等级应用失败:`, e);
-                        }
-                    }
-                }
-                
-                if (levelApplied > 0) {
-                    SharedUtils.showtip(`已应用 ${levelApplied} 个武将等级`, 'success');
-                }
-                
-                // 4. 应用鱼灵（如果保存的阵容有鱼灵数据）
-                const hasFishData = lineup.heroes.some(h => h.fishId || h.artifactId);
-                if (hasFishData) {
-                    // 重新获取最新数据
-                    const roleInfoResult = await this.retryCommand('role_getroleinfo', {}, 3, 500);
-                    const roleInfo = roleInfoResult?.result || roleInfoResult;
-                    // 尝试从不同位置获取角色数据（兼容游戏原始页面和桥接模式）
-                    const role = roleInfo?.role || roleInfo?._rawData?.role || roleInfo?.body?.role || roleInfo;
-                    const currentRoleHeroes = role?.heroes || {};
-                    const currentArtifactBooks = role?.artifactBooks || {};
-                    const currentPearlMap = role?.pearlMap || {};
-                    
-                    // 构建 artifactId -> heroId 映射
-                    const artifactToHero = {};
-                    for (const [heroId, hero] of Object.entries(currentRoleHeroes)) {
-                        if (hero.artifactId && hero.artifactId !== -1) {
-                            artifactToHero[hero.artifactId] = Number(heroId);
-                        }
-                    }
-                    
-                    // 构建 fishId -> artifactId 映射
-                    const fishToArtifact = {};
-                    for (const [fishId, book] of Object.entries(currentArtifactBooks)) {
-                        if (book.artifactId && book.artifactId !== -1) {
-                            fishToArtifact[Number(fishId)] = book.artifactId;
-                        }
-                    }
-                    
-                    let fishApplied = 0;
-                    for (const targetHero of lineup.heroes) {
-                        if (!targetHero.fishId && !targetHero.artifactId) continue;
-                        
-                        // 获取目标鱼灵的artifactId
-                        let artifactId = targetHero.artifactId;
-                        if (!artifactId && targetHero.fishId) {
-                            artifactId = fishToArtifact[targetHero.fishId];
-                        }
-                        
-                        if (!artifactId) continue;
-                        
-                        // 检查当前持有者
-                        const currentHolderId = artifactToHero[artifactId];
-                        
-                        if (currentHolderId === targetHero.heroId) {
-                            // 鱼灵已经在目标武将身上
-                            continue;
-                        }
-                        
-                        // 如果鱼灵在其他武将身上，先卸载
-                        if (currentHolderId) {
-                            await this.retryCommand('artifact_unload', {
-                                heroId: currentHolderId
-                            }, 3, 400);
-                            await SharedUtils.delay(0.4);
-                        }
-                        
-                        // 将鱼灵装备到目标武将
-                        const pearlId = targetHero.pearlId || 0;
-                        const loadResult = await this.retryCommand('artifact_load', {
-                            heroId: targetHero.heroId,
-                            itemId: artifactId,
-                            pearlId: pearlId
-                        }, 3, 400);
-                        if (loadResult.success) {
-                            fishApplied++;
-                        }
-                        await SharedUtils.delay(0.4);
-                    }
-                    
-                    if (fishApplied > 0) {
-                        SharedUtils.showtip(`已应用 ${fishApplied} 个鱼灵`, 'success');
-                    }
-                }
-                
-                // 4. 应用玩具（如果保存的阵容有玩具数据）
-                if (lineup.weaponId !== undefined && lineup.weaponId !== null) {
-                    // 获取当前阵容的玩具
-                    const presetResult = await this.retryCommand('presetteam_getinfo', {}, 3, 500);
-                    const presetData = presetResult?.result || presetResult;
-                    const presetTeamInfo = presetData?.presetTeamInfo || 
-                                           presetData?._rawData?.presetTeamInfo || 
-                                           presetData?.body?.presetTeamInfo || {};
-                    const presetInfo = presetTeamInfo?.presetTeamInfo || presetTeamInfo || {};
-                    const currentTeamData = presetInfo[this.currentTeamId] || presetInfo[String(this.currentTeamId)];
-                    const currentWeaponId = currentTeamData?.weapon?.weaponId || null;
-                    
-                    if (currentWeaponId !== lineup.weaponId) {
-                        const weaponResult = await this.retryCommand('lordweapon_changedefaultweapon', {
-                            weaponId: lineup.weaponId
-                        }, 3, 500);
-                        await SharedUtils.delay(0.4);
-                        if (weaponResult.success) {
-                            SharedUtils.showtip(`玩具已切换为: ${this.weaponDict[lineup.weaponId] || lineup.weaponId}`, 'success');
-                        }
-                    }
-                }
-                
-                // 5. 应用装备淬炼槽位配置
-                const hasEquipData = lineup.heroes.some(h => h.equipCurQuench || h.equipment);
-                if (hasEquipData) {
-                    // 获取最新的角色数据
-                    const roleInfoResult = await this.retryCommand('role_getroleinfo', {}, 3, 500);
-                    const roleInfo = roleInfoResult?.result || roleInfoResult;
-                    const role = roleInfo?.role || roleInfo?._rawData?.role || roleInfo?.body?.role || roleInfo;
-                    const currentHeroes = role?.heroes || {};
-                    
-                    let quenchApplied = 0;
-                    for (const targetHero of lineup.heroes) {
-                        if (!targetHero.equipment && !targetHero.equipCurQuench) continue;
-                        
-                        const heroData = currentHeroes[String(targetHero.heroId)];
-                        if (!heroData?.equipment) continue;
-                        
-                        // 检查每个装备部位的淬炼槽位
-                        for (let partId = 1; partId <= 4; partId++) {
-                            const currentEquip = heroData.equipment[partId];
-                            if (!currentEquip) continue;
-                            
-                            // 获取保存的淬炼槽位配置
-                            let targetQuenchId = null;
-                            if (targetHero.equipCurQuench?.[partId] !== undefined) {
-                                targetQuenchId = targetHero.equipCurQuench[partId];
-                            } else if (targetHero.equipment?.[partId]?.curQuenchId !== undefined) {
-                                targetQuenchId = targetHero.equipment[partId].curQuenchId;
-                            }
-                            
-                            // 如果没有保存的槽位配置，跳过
-                            if (targetQuenchId === null) continue;
-                            
-                            const currentQuenchId = currentEquip.curQuenchId || 0;
-                            
-                            // 如果槽位相同，跳过
-                            if (currentQuenchId === targetQuenchId) {
-                                console.log(`[阵容助手] 武将 ${targetHero.heroId} 部位 ${partId} 淬炼槽位已正确 (${currentQuenchId})`);
-                                continue;
-                            }
-                            
-                            // 检查目标槽位是否有淬炼数据
-                            const targetQuenches = targetQuenchId === 0 ? currentEquip.quenches : currentEquip.quenches2;
-                            if (!targetQuenches || Object.keys(targetQuenches).length === 0) {
-                                console.log(`[阵容助手] 武将 ${targetHero.heroId} 部位 ${partId} 槽位 ${targetQuenchId} 无淬炼数据，跳过`);
-                                continue;
-                            }
-                            
-                            console.log(`[阵容助手] 切换武将 ${targetHero.heroId} 部位 ${partId} 淬炼槽位: ${currentQuenchId} -> ${targetQuenchId}`);
-                            
-                            try {
-                                // 使用 equipment_confirm 切换淬炼槽位
-                                await SharedUtils.sendCommand('equipment_confirm', {
-                                    heroId: targetHero.heroId,
-                                    part: partId,
-                                    quenchId: targetQuenchId,
-                                    quenches: targetQuenchId === 0 ? currentEquip.quenches : currentEquip.quenches2
-                                });
-                                quenchApplied++;
-                                console.log(`[阵容助手] 武将 ${targetHero.heroId} 部位 ${partId} 淬炼槽位切换成功`);
-                            } catch (err) {
-                                console.error(`[阵容助手] 武将 ${targetHero.heroId} 部位 ${partId} 淬炼槽位切换失败:`, err);
-                            }
-                            await SharedUtils.delay(0.3);
-                        }
-                    }
-                    
-                    if (quenchApplied > 0) {
-                        SharedUtils.showtip(`已切换 ${quenchApplied} 个装备淬炼槽位`, 'success');
-                    }
-                }
-                
-                await this.refreshTeamInfo();
-                SharedUtils.showtip('阵容已应用', 'success');
-            } catch (e) {
-                statusEl.textContent = '❌ 应用失败';
-                SharedUtils.showtip('应用失败: ' + e.message, 'error');
-            }
-        },
-        
-        deleteLineup(idx) {
-            this.savedLineups.splice(idx, 1);
-            this.saveLineupsToStorage();
-            this.renderSavedList();
-            SharedUtils.showtip('阵容已删除', 'info');
         },
         
         // 导出阵容到JSON文件
